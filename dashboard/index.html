@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Hospitalar</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h1 { text-align: center; color: #333; }
+    table { width: 80%; margin: 20px auto; border-collapse: collapse; background: #fff; }
+    th, td { padding: 12px; text-align: center; border: 1px solid #ccc; }
+    th { background-color: #007bff; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+</style>
+</head>
+<body>
+
+<h1>Monitoramento de Pacientes</h1>
+
+<table id="tabela">
+    <tr>
+        <th>Dispositivo</th>
+        <th>Batimento</th>
+        <th>Temperatura</th>
+        <th>Hora</th>
+    </tr>
+</table>
+
+<script>
+async function atualizarDashboard() {
+    try {
+        let response = await fetch("http://127.0.0.1:5000/dados"); // sua API
+        let dados = await response.json();
+        
+        let tabela = document.getElementById("tabela");
+        tabela.innerHTML = "<tr><th>Dispositivo</th><th>Batimento</th><th>Temperatura</th><th>Hora</th></tr>";
+        
+        dados.forEach(d => {
+            let linha = `<tr>
+                <td>${d.device_id}</td>
+                <td>${d.batimento}</td>
+                <td>${d.temperatura}</td>
+                <td>${d.timestamp}</td>
+            </tr>`;
+            tabela.innerHTML += linha;
+        });
+    } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+    }
+}
+
+setInterval(atualizarDashboard, 5000); // atualiza a cada 5 segundos
+atualizarDashboard();
+</script>
+
+</body>
+</html>

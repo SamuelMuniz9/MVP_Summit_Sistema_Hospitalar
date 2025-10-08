@@ -12,7 +12,7 @@ def gerar_dados(device_id):
     }
 
 while True:
-    for i in range(1, 4):  # Simula 3 Pis
+    for i in range(1, 4):  # Simula 3 Pis # simula 3 sinais de 3 rasp ao mesmo tempo
         dados = gerar_dados(f"raspi_{i}")
         try:
             requests.post(URL, json=dados)

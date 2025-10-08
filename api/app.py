@@ -5,7 +5,7 @@ import time
 
 
 app = Flask(__name__)
-CORS(app)
+CORS(app) # permite que outras paginas outras portas façam requisiçoes a esta API,em um mvp tudo bem, mas se recomenda deixar esse acesso controlado. 
 DB = "dados.db"
 
 def criar_tabela():
@@ -47,4 +47,4 @@ def listar_dados():
 
 if __name__ == "__main__":
     criar_tabela()
-    app.run(debug=True)
+    app.run(debug=True) # isso aqui faz com que inicio o servidor no endereço local, apenas o computador onde este o codigo consegue, acessar a API

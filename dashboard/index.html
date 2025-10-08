@@ -28,7 +28,7 @@
 <script>
 async function atualizarDashboard() {
     try {
-        let response = await fetch("http://127.0.0.1:5000/dados"); // sua API
+        let response = await fetch("http://127.0.0.1:5000/dados"); // sua API puxando dados da api
         let dados = await response.json();
         
         let tabela = document.getElementById("tabela");

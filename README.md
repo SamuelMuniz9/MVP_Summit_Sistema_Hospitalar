@@ -16,13 +16,13 @@ Como esta sendo feito:
 
 
 OBS: 
- - No momento atual, o teste do mvp, esta sendo simulado, com o arquivo em  .py chamado "simular_pis", ele simula o envio de dados, para o sistema , como um raspberry pi faria(vale dizer que ele esta simulando o envio como se fosse de ate 4 microocontroladores diferentes)
+ - No momento atual, o teste do mvp, esta sendo simulado, com o arquivo em  .py chamado "simular_pis", ele simula o envio de dados, para o sistema , como um raspberry pi faria(vale dizer que ele esta simulando o envio como se fosse de ate 3 microocontroladores diferentes)
 
  -Futuramente a ideia é comprar o Raspbery Pi e tornar a simulação, um pouco mais real
 
  
 Melhorias e ideias: 
- -Quero desenvolver melhor a parte do dasbhoard,  deixar o design mais agradavel
+ -Quero desenvolver melhor a parte do dasbhoard,  deixar o design mais agradavel E tornar isto um codigo mais facil de executar! 
 
  -Fazer um mapa do hospital e marcações de onde vem cada sinal, mapeando fica mais facil de realizar a manutenção mais rapido ainda 
 
@@ -37,6 +37,13 @@ Melhorias e ideias:
  -Alerta para cada tipo de sinal, dar a opção de configuração para o usuario conseguir definir um alerta ao receber determinado sinal ou ate uma "faixa" do mesmo
 >exemplo: Definir para o sistema emitir um alerta do monitor2_UTi_B quando o sinal Batimento Atingir 80bpm ou mais. 
 
+Em um sistema real:
+   -  Usaríamos HTTPS (criptografia).
+    Colocaríamos autenticação (token, login, ou chaves para cada dispositivo).
+    Talvez um firewall ou VPN se for dentro de hospital.na 
+    Então, para fins de projeto e demonstração, isso não é um problema — mas é bom mencionar
+>Implementar autenticação e criptografia nos endpoints da API para garantir segurança dos dados hospitalares sensíveis.
+
 ---------------
 
 
@@ -45,3 +52,12 @@ o que são gateways de borda(?):
  -Pode se conectar via Ethernet, USB232, ou Wi-fi. 
    Foi escolhido o Raspberry Pi para o trabalho. 
     Pela falta de verba para o projeto, optamos pela versão mais simples e barata do raspberry pi. A ideia é mostrar apenas que é sim possivel realizar esta automação ao usa-lo(vale deixar claro que para um projeto real, seria necessario um maior investimento em equipamentos).
+
+
+entendendo o funcionamento melhor: 
+
+    
+    começa com simulador
+    api cria banco e ja salva dados, ela mesmo pega os dados na url que o simulador fez os enviando.  
+    dashboard, manda requisição dos dados para a api, o cors permite acessar e pedir os dados, api ja envia os ultimos 10 registros para ele e feito.  a cada 5 segundos ele pede de novo para a API.  
+

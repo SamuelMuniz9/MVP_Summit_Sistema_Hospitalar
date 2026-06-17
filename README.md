@@ -1,63 +1,50 @@
-# MVP_Summit_Sistema_Hospitalar
-Este projeto foi feito como uma ideia sobre um problema pessoal em que passei ao trabalhar na aréa de engenharia clinica.
-Logo o criei para suprir e completar a falta de algo do genero.
+#  MVP Summit: Sistema de Monitoramento Hospitalar IoT
 
-Ideia do projeto:  
-  > Basicamente seria a integração entre os sistemas e os equipamentos médicos.
-   >Monitorar equipamentos de diversos setores, a distancia e em tempo real.(principalmente Monitores, bombas de infusao, ventiladores, equipamentos que estão "instalados" ao paciente).  
+Projeto focado na integração entre equipamentos médicos e sistemas de monitoramento centralizado, otimizando o tempo de resposta a emergências e o controle de manutenção preventiva/corretiva em ambientes hospitalares críticos.
 
-Como isso pode ser util:  
-  > Diminui o atraso a respostas a emergências, menor risco de erro humano, maior controle na manutenção dos equipamentos.
+O sistema nasceu da minha experiência prática de 10 meses em Engenharia Clínica, onde identifiquei a necessidade de centralizar a telemetria de dispositivos que estão diretamente conectados aos pacientes (como monitores multiparamétricos, bombas de infusão e ventiladores mecânicos).
 
-Como esta sendo feito: 
-  >Este é apenas um MVP da ideia em si, mas em resumo, foi utilizado gateways de borda para receber o sinal
-  > ao Receber ele envia(envio feito em .json) para o servidor Central,(A API que cria e ja envia os dados para o banco de dados-SQlite)
-  >Dashboard WEB, mostra em tempo real os sinais dos dispositivos conectados, dessa forma visualmente da pra analisar de forma intuitiva equipamentos com defeitos, ou mal funcionamento e acompanhar o desempenho geral do mesmo.  
+---
 
+##  Objetivo do Projeto
+Desenvolver um MVP para a coleta de dados de dispositivos médicos em tempo real, permitindo a visualização intuitiva, redução do risco de erro humano e agilidade no atendimento de alertas em UTIs e Centros Cirúrgicos.
 
-OBS: 
- - No momento atual, o teste do mvp, esta sendo simulado, com o arquivo em  .py chamado "simular_pis", ele simula o envio de dados, para o sistema , como um raspberry pi faria(vale dizer que ele esta simulando o envio como se fosse de ate 3 microocontroladores diferentes)
+---
 
- -Futuramente a ideia é comprar o Raspbery Pi e tornar a simulação, um pouco mais real
+##  Status de Desenvolvimento & Arquitetura Alvo
 
- 
-Melhorias e ideias: 
- -Quero desenvolver melhor a parte do dasbhoard,  deixar o design mais agradavel E tornar isto um codigo mais facil de executar! 
+O projeto está sendo construído de forma modular e encontra-se na seguinte fase:
 
- -Fazer um mapa do hospital e marcações de onde vem cada sinal, mapeando fica mais facil de realizar a manutenção mais rapido ainda 
+* **Camada de Captura (Concluída):** O motor de simulação e processamento de dados de borda (*Edge Gateway*) está totalmente funcional em **Python**. Ele simula o comportamento de múltiplos microcontroladores (como um Raspberry Pi faria) enviando payloads em formato JSON.
+* **Camada de Persistência & API (Em Progresso):** Atualmente utilizando SQLite para validação rápida local. A arquitetura alvo está em fase de migração para um back-end corporativo em **Java 17 + Spring Boot 3** e banco de dados **PostgreSQL** para garantir escalabilidade e alta disponibilidade.
+* **Interface Visual (Em Progresso):** Dashboard web estruturado para exibir os últimos registros coletados através de requisições assíncronas. O objetivo final do roadmap inclui a integração de **WebSockets** (via Angular) para telemetria em tempo real sem a necessidade de *polling*.
 
- -Criar uma especie de Crud, onde o nome de cada sinal(equipamento) o usuario conseguiria editar, para tornar o reconhecimento mais facil
- > exemplo:  Monitor_UTI_B 
- 
- -Criar um Calendario onde o usuario consiga marcar e adicionar alarmes, sobre as datas das manutenções de determinado equipamento
-(não é um sistema "necessario" mas fica como complemento pro todo)
+---
 
- -Controle de OS futuramente, como experiencia pessoal o software de controle de Ordens de Serviços(que são basicamente as reclamçoes e  pedidos de manutenção do hospital para os tecnicos da engenharia clinica), eles são mal feitos e causam muita perda de tempo para os tecnicos, dificultando o atendimento ao hospital. ( seria o mesmo caso do calendario, não é necessario, mas pode se tornar um a mais).
+## Fluxo de Funcionamento Atual
 
- -Alerta para cada tipo de sinal, dar a opção de configuração para o usuario conseguir definir um alerta ao receber determinado sinal ou ate uma "faixa" do mesmo
->exemplo: Definir para o sistema emitir um alerta do monitor2_UTi_B quando o sinal Batimento Atingir 80bpm ou mais. 
+1. **Simulador (`simular_pis.py`):** Gera e transmite os dados simulados de até 3 microcontroladores hospitalares simultaneamente.
+2. **API Local:** Consome e processa os dados estruturados em JSON, salvando-os no banco de dados.
+3. **Dashboard:** Realiza requisições periódicas via CORS para ler e plotar graficamente os últimos 10 registros de telemetria a cada 5 segundos.
 
-Em um sistema real:
-   -  Usaríamos HTTPS (criptografia).
-    Colocaríamos autenticação (token, login, ou chaves para cada dispositivo).
-    Talvez um firewall ou VPN se for dentro de hospital.na 
-    Então, para fins de projeto e demonstração, isso não é um problema — mas é bom mencionar
->Implementar autenticação e criptografia nos endpoints da API para garantir segurança dos dados hospitalares sensíveis.
+---
 
----------------
+##  Considerações de Segurança (Diretrizes para Produção)
 
+*Por se tratar de um ambiente regulamentado e com dados sensíveis (LGPD), a arquitetura final do projeto prevê a implementação das seguintes camadas de segurança:*
+* **Criptografia:** Utilização de protocolo HTTPS/TLS para blindar a comunicação entre os gateways e o servidor.
+* **Autenticação:** Controle de acesso baseado em chaves e tokens (JWT via Spring Security) para validar a identidade de cada dispositivo na rede.
+* **Segurança de Rede:** Isolamento do tráfego através de redes dedicadas (VLANs), Firewalls restritivos e túneis VPN dentro da infraestrutura do hospital.
 
-o que são gateways de borda(?): 
- -Atuam basicamente como interpretes, recebem o sinal do equipamento e traduzem para um formato digital padronizado.
- -Pode se conectar via Ethernet, USB232, ou Wi-fi. 
-   Foi escolhido o Raspberry Pi para o trabalho. 
-    Pela falta de verba para o projeto, optamos pela versão mais simples e barata do raspberry pi. A ideia é mostrar apenas que é sim possivel realizar esta automação ao usa-lo(vale deixar claro que para um projeto real, seria necessario um maior investimento em equipamentos).
+---
 
+## 📈 Roadmap de Evolução (Próximos Passos)
+- [x] Criação do simulador de borda multi-dispositivos em Python.
+- [ ] Conclusão da API REST em Java / Spring Boot 3 para substituição do core atual.
+- [ ] Migração do banco de dados para PostgreSQL.
+- [ ] Implementação de um mapa interativo do hospital para geolocalização visual dos alertas.
+- [ ] Sistema de alertas configurável (Ex: emitir aviso visual se o batimento cardíaco ultrapassar 80 BPM).
+- [ ] Módulo integrado para abertura automática de Ordens de Serviço (OS) baseado em falhas do equipamento.
 
-entendendo o funcionamento melhor: 
-
-    
-    começa com simulador
-    api cria banco e ja salva dados, ela mesmo pega os dados na url que o simulador fez os enviando.  
-    dashboard, manda requisição dos dados para a api, o cors permite acessar e pedir os dados, api ja envia os ultimos 10 registros para ele e feito.  a cada 5 segundos ele pede de novo para a API.  
-
+---
+Desenvolvido por **Samuel Muniz** — [Conecte-se comigo no LinkedIn!](https://www.linkedin.com/in/seu-usuario-aqui)
